@@ -1,0 +1,38 @@
+# Trained AI models
+*.pth
+*.pt
+*.h5
+*.keras
+*.onnx
+
+# Video datasets and samples
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Root dataset folder
+/datasets/
+
+# Python cache
+**/__pycache__/
+*.pyc
+
+# Training checkpoints and outputs
+**/checkpoints/
+**/runs/
+**/logs/
+**/outputs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE files
+.vscode/
+.idea/
+
+# System files
+.DS_Store
+Thumbs.db

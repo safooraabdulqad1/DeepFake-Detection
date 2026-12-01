@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Detector · DeepFake Guard{% endblock %}
+{% block head_extra %}
+<script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% endblock %}
+{% block content %}
+<div class="app-wrap">
+  <header class="app-header">
+    <h1>Multimodal detector</h1>
+    <p>Upload a file and pick the modality that matches it.</p>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab active" data-mod="image" role="tab" aria-selected="true">Image</button>
+    <button type="button" class="tab" data-mod="video" role="tab" aria-selected="false">Video</button>
+    <button type="button" class="tab" data-mod="audio" role="tab" aria-selected="false">Audio</button>
+  </div>
+
+  <section class="panel" id="panel-image">
+    <form class="upload-form" data-modality="image">
+      <label class="drop">
+        <input type="file" name="file" accept=".png,.jpg,.jpeg,.webp,.bmp" required>
+        <span class="drop-text">Drop image or click to browse</span>
+      </label>
+      <button type="submit" class="btn btn-primary">Analyze image</button>
+    </form>
+  </section>
+
+  <section class="panel hidden" id="panel-video">
+    <form class="upload-form" data-modality="video">
+      <label class="drop">
+        <input type="file" name="file" accept=".mp4,.avi,.mov,.mkv,.webm" required>
+        <span class="drop-text">Drop video or click to browse</span>
+      </label>
+      <button type="submit" class="btn btn-primary">Analyze video</button>
+    </form>
+  </section>
+
+  <section class="panel hidden" id="panel-audio">
+    <form class="upload-form" data-modality="audio">
+      <label class="drop">
+        <input type="file" name="file" accept=".wav,.flac,.mp3,.ogg,.m4a" required>
+        <span class="drop-text">Drop audio or click to browse</span>
+      </label>
+      <button type="submit" class="btn btn-primary">Analyze audio</button>
+    </form>
+  </section>
+
+  <aside class="result" id="result" aria-live="polite">
+    <p class="result-placeholder">Results appear here after analysis.</p>
+  </aside>
+</div>
+{% endblock %}

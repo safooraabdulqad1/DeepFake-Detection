@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}DeepFake Guard · Multimodal media authenticity{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Proposed system · research-grade pipeline</p>
+  <h1 class="hero-title">Know when image, video, and audio are <em>synthetic</em>.</h1>
+  <p class="hero-lead">
+    Three dedicated models: tensor DCT + dual-stream vision for stills, spatial + Fourier frames with temporal context for video,
+    and XLS-R with Conformer encoding for speech — exposed through one clean interface.
+  </p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="{{ url_for('app_page') }}">Launch detector</a>
+    <a class="btn btn-ghost" href="#pipelines">How it works</a>
+  </div>
+</section>
+
+<section class="grid-3" id="pipelines">
+  <article class="card card-accent">
+    <h2>Image</h2>
+    <p>Multi-scale DCT on luminance paired with RGB texture. Dual EfficientNet-B4 streams, fused for a calibrated fake score.</p>
+  </article>
+  <article class="card">
+    <h2>Video</h2>
+    <p>Face-aligned clips at sampled FPS. Per-frame RGB plus log-magnitude FFT maps, fused then modeled with BiLSTM over time.</p>
+  </article>
+  <article class="card">
+    <h2>Audio</h2>
+    <p>XLS-R embeddings, Conformer layers, attention-style pooling, and codec-aware training signals for robust spoof detection.</p>
+  </article>
+</section>
+
+<section class="callout">
+  <div>
+    <h2>Try it</h2>
+    <p>Open the app to upload image, video, or audio and get an authenticity score.</p>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('app_page') }}">Go to app</a>
+</section>
+{% endblock %}
